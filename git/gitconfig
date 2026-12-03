@@ -1,0 +1,29 @@
+# Shared git settings. Included from ~/.gitconfig by install.ps1 (git config --global include.path).
+# Identity (user.name / user.email) and credentials are intentionally NOT here: set them per machine.
+
+[core]
+	autocrlf = true
+	excludesfile = ~/.gitignore_global
+	pager = delta
+[interactive]
+	diffFilter = delta
+[delta]
+	navigate = true
+	side-by-side = true
+[diff]
+	tool = difftastic
+	external = difft
+[difftool]
+	prompt = false
+[difftool "difftastic"]
+	cmd = difft \"$LOCAL\" \"$REMOTE\"
+[difftool "vscode"]
+	cmd = code --wait --diff $LOCAL $REMOTE
+[merge]
+	tool = vscode
+[mergetool]
+	keepBackup = false
+[mergetool "vscode"]
+	cmd = code --wait --merge $REMOTE $LOCAL $BASE $MERGED
+[alias]
+	dft = difftool

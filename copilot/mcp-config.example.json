@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "microsoftLearn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "tools": ["microsoft_docs_search", "microsoft_docs_fetch"]
+    },
+    "azureDevOps": {
+      "type": "http",
+      "url": "https://mcp.dev.azure.com/<ADO_ORGANIZATION>",
+      "headers": {
+        "X-MCP-Readonly": "true",
+        "X-MCP-Tools": "repo_pull_request,repo_pull_request_thread,repo_repository,wit_work_item,wiki,pipelines_build,pipelines_build_log,search_workitem"
+      },
+      "tools": [
+        "core_list_projects",
+        "repo_pull_request",
+        "repo_pull_request_thread",
+        "repo_repository",
+        "wit_work_item",
+        "wiki",
+        "pipelines_build",
+        "pipelines_build_log",
+        "search_workitem"
+      ]
+    }
+  }
+}

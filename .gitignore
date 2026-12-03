@@ -1,0 +1,20 @@
+# Secrets, machine state and tool caches must never land in this public repo.
+*.bak
+*.bak-*
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+*.local
+mcp-config.json
+config.json
+auth*.json
+.npmrc
+.claude.json
+.codex/
+.ssh/
+session-state/

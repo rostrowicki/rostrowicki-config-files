@@ -1,0 +1,8 @@
+{
+  "allowedUrls": [
+    "https://docs.github.com",
+    "https://github.com",
+    "https://yazi-rs.github.io"
+  ],
+  "showReasoning": false
+}

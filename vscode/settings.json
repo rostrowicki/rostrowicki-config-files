@@ -1,0 +1,33 @@
+{
+    "editor.fontFamily": "'Intel One Mono','Mononoki Nerd Font', 'Courier New', monospace",
+    "editor.insertSpaces": false,
+    "editor.renderWhitespace": "all",
+    "workbench.colorTheme": "Gruvbox Light Soft",
+    "workbench.iconTheme": "gruvbox-material-icons",
+    "workbench.activityBar.location": "top",
+    "workbench.editor.restoreEditors": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "git.openRepositoryInParentFolders": "never",
+    "redhat.telemetry.enabled": false,
+    "catppuccin.extraBordersEnabled": true,
+    "catppuccin-noctis-icons.hidesExplorerArrows": false,
+    "chat.editing.autoAcceptDelay": 30,
+    "chat.viewSessions.orientation": "stacked",
+    "chat.mcp.gallery.enabled": true,
+    "chat.tools.urls.autoApprove": {
+        "https://code.visualstudio.com": true,
+        "https://github.com/microsoft/vscode/wiki/*": true,
+        "https://github.com": {
+            "approveRequest": false,
+            "approveResponse": true
+        },
+        "https://unpkg.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://www.npmjs.com": true
+    },
+    "chat.plugins.marketplaces": [
+        "github/awesome-copilot#marketplace"
+    ]
+}

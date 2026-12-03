@@ -1,46 +1,58 @@
-### PowerShell Setup (Windows)
+# Dotfiles
 
-[Chocolatey](https://docs.chocolatey.org/en-us/choco/setup) - Software Management for Windows
-[LLVM](https://clang.llvm.org/) - Clang: a C language family frontend for LLVM
-```bash
-choco install llvm
-```
-[Nerd Fonts](https://www.nerdfonts.com/font-downloads) - Powerline-patched fonts. I use CascaydiaCove Mono.
+Personal Windows development environment: shell, terminal, editors, file manager, git and GitHub Copilot CLI. Public repo, so it contains **no** secrets, identities, employer-specific names or machine paths (see [Security](#security)).
 
-[Scoop](https://scoop.sh/) - A command-line installer
+## Layout
 
-[Git for Windows](https://gitforwindows.org/)
+| Folder | Deployed to | Notes |
+|---|---|---|
+| `powershell/` | `$PROFILE` | oh-my-posh (unicorn theme) + Terminal-Icons |
+| `wezterm/` | `~/.config/wezterm/` | Gruvbox, split panes, optional `wallpaper.png` next to the config |
+| `nvim/` | `%LOCALAPPDATA%\nvim\` | `init.lua`; colorscheme [jummidark.vim](https://github.com/jcherven/jummidark.vim) cloned by the installer |
+| `yazi/` | `%APPDATA%\yazi\config\` | config, theme, custom gruvbox flavor; other flavors via `ya pkg install` |
+| `vscode/` | `%APPDATA%\Code\User\` | `settings.json`, `keybindings.json` (extensions not tracked) |
+| `git/` | included from `~/.gitconfig` | delta pager, difftastic, VS Code merge tool, global ignore |
+| `mise/`, `bd/` | `~/.config/<tool>/` | mise tool list, [beads](https://github.com/gastownhall/beads) config |
+| `copilot/` | `~/.copilot/` | generic personal instructions, settings, generic skills, MCP template |
+| `legacy/` | not deployed | old Vim/vim-plug `init.vim`, NetBeans/Eclipse keymap profile |
 
-[Oh My Posh](https://ohmyposh.dev/) - Prompt theme engine [installation](https://ohmyposh.dev/docs/installation/prompt)
+## Install
 
-[Terminal Icons](https://github.com/devblackops/Terminal-Icons) - Folder and file icons
-
-[Z](https://www.powershellgallery.com/packages/z) - directory jumper (*nix bash command equivalent)
-
-[fzf](https://github.com/junegunn/fzf#installation) - fzf is a general-purpose command-line fuzzy finder. It's an interactive Unix filter for command-line that can be used with any list; files, command history, processes, hostnames, bookmarks, git commits, etc.
-```> choco install fzf```
-
-[PSFzf](https://github.com/kelleyma49/PSFzf) - PSFzf is a PowerShell module that wraps fzf, a fuzzy file finder for the command line.
-```> scoop install psfzf```
-
-#### Edit Powershell startup script to make it effective at PS startup
-```bash
-edit $PROFILE
-```
-
-```bash
-# *profile.ps file:
-Set-ExecutionPolicy RemoteSigned -Scope CurrentUser # Optional: Needed to run a remote script the first time
-oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH/stelbent.minimal.omp.json" | Invoke-Expression
-Import-Module -Name Terminal-Icons
+```powershell
+git clone https://github.com/rostrowicki/rostrowicki-config-files
+cd rostrowicki-config-files
+.\install.ps1 -WhatIf          # preview
+.\install.ps1                  # copy files (differing targets are backed up as *.bak-<timestamp>)
+.\install.ps1 -Link            # or symlink (Developer Mode / admin) so edits flow back into the repo
+.\install.ps1 -Only git,nvim   # subset
 ```
 
-### NeoVIM
-After installing Neovim you should also install https://github.com/junegunn/vim-plug .
+Per-machine steps the script deliberately does not do:
 
-nvim config file on Windows should be placed in ~.\AppData\Local\nvim folder. If unsure then use following command :echo $MYVIMRC
+```powershell
+git config --global user.name  "<name>"
+git config --global user.email "<email>"
+Copy-Item copilot\mcp-config.example.json ~\.copilot\mcp-config.json   # then replace <ADO_ORGANIZATION>
+```
 
-Use :PlugInstall in nvim command mode to install plugins. To update run :PlugUpdate.
+## Prerequisites
 
-Note that there are several key bingings that are mapped in the config file.
+Install with winget (or Chocolatey/Scoop equivalents):
 
+```powershell
+winget install Git.Git Neovim.Neovim wez.wezterm sxyazi.yazi dandavison.delta Wilfred.difftastic jdx.mise JanDeDobbeleer.OhMyPosh Microsoft.PowerShell Microsoft.VisualStudioCode GitHub.cli
+Install-Module Terminal-Icons -Scope CurrentUser
+mise install                      # tools from mise/config.toml (bd)
+```
+
+Optional PowerShell extras: [fzf](https://github.com/junegunn/fzf) + [PSFzf](https://github.com/kelleyma49/PSFzf), [z](https://www.powershellgallery.com/packages/z). Fonts: a [Nerd Font](https://www.nerdfonts.com/font-downloads) (Hack / FiraCode / CaskaydiaCove) for WezTerm, oh-my-posh and Terminal-Icons.
+
+## Copilot CLI
+
+- `copilot/copilot-instructions.md` is installed to `~/.copilot/` and `~/` (the latter is what IDE hosts read).
+- `copilot/skills/` holds only generic skills. Work-specific skills, agents, knowledge-base tooling and permission/approval lists live in a private repo.
+- MCP servers: `mcp-config.example.json` uses public endpoints only; ADO is configured read-only with an explicit tool allow-list.
+
+## Security
+
+Never commit: `~/.claude.json`, `~/.codex/`, `~/.npmrc`, `~/.ssh/`, `~/.copilot/config.json`, `mcp-config.json`, `permissions-config.json`, session stores, OAuth caches, `.env` files, or anything with tokens/PATs. `.gitignore` blocks the usual names, but review `git diff --cached` before every push. Replace organization names, usernames and absolute user paths with placeholders or `~`/env vars.

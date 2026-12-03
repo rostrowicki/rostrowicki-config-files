@@ -1,0 +1,3 @@
+interface:
+  display_name: ADO Branch Name Generator
+  short_description: Generate Git branch names from Azure DevOps work items
