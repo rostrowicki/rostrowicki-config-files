@@ -6,7 +6,8 @@ Personal Windows development environment: shell, terminal, editors, file manager
 
 | Folder | Deployed to | Notes |
 |---|---|---|
-| `powershell/` | `$PROFILE` | oh-my-posh (unicorn theme) + Terminal-Icons |
+| `powershell/` | `$PROFILE` | initializes oh-my-posh from `~/.config/oh-my-posh/` and loads Terminal-Icons |
+| `oh-my-posh/` | `~/.config/oh-my-posh/` | `unicorn.omp.json` (stock theme vendored from oh-my-posh v29.26.1, MIT; edit freely) |
 | `wezterm/` | `~/.config/wezterm/` | Gruvbox, split panes, optional `wallpaper.png` next to the config |
 | `nvim/` | `%LOCALAPPDATA%\nvim\` | `init.lua`; colorscheme [jummidark.vim](https://github.com/jcherven/jummidark.vim) cloned by the installer |
 | `yazi/` | `%APPDATA%\yazi\config\` | config, theme, custom gruvbox flavor; other flavors via `ya pkg install` |
@@ -41,7 +42,7 @@ Install with winget (or Chocolatey/Scoop equivalents):
 
 ```powershell
 winget install Git.Git Neovim.Neovim wez.wezterm sxyazi.yazi dandavison.delta Wilfred.difftastic jdx.mise JanDeDobbeleer.OhMyPosh Microsoft.PowerShell Microsoft.VisualStudioCode GitHub.cli
-Install-Module Terminal-Icons -Scope CurrentUser
+Install-Module Terminal-Icons -Scope CurrentUser   # prompt icons need a Nerd Font (see below)
 mise install                      # tools from mise/config.toml (bd)
 ```
 

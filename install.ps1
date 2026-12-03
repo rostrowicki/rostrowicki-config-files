@@ -7,12 +7,12 @@
   Existing different files are backed up as <name>.bak-<timestamp>. Use -WhatIf to preview.
   Never touches identity, credentials or MCP auth: ~/.gitconfig only gets an include entry.
 .PARAMETER Only
-  Limit to specific components: powershell, wezterm, nvim, yazi, vscode, mise, bd, git, copilot.
+  Limit to specific components: powershell, oh-my-posh, wezterm, nvim, yazi, vscode, mise, bd, git, copilot.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [switch]$Link,
-    [ValidateSet('powershell', 'wezterm', 'nvim', 'yazi', 'vscode', 'mise', 'bd', 'git', 'copilot')]
+    [ValidateSet('powershell', 'oh-my-posh', 'wezterm', 'nvim', 'yazi', 'vscode', 'mise', 'bd', 'git', 'copilot')]
     [string[]]$Only
 )
 
@@ -47,6 +47,7 @@ function Install-Tree([string]$SourceDir, [string]$TargetDir) {
 $home_ = $HOME
 $components = [ordered]@{
     powershell = { Install-Item "$repo\powershell\Microsoft.PowerShell_profile.ps1" $PROFILE.CurrentUserCurrentHost }
+    'oh-my-posh' = { Install-Item "$repo\oh-my-posh\unicorn.omp.json" "$home_\.config\oh-my-posh\unicorn.omp.json" }
     wezterm    = { Install-Item "$repo\wezterm\wezterm.lua" "$home_\.config\wezterm\wezterm.lua" }
     nvim       = {
         Install-Item "$repo\nvim\init.lua" "$env:LOCALAPPDATA\nvim\init.lua"
