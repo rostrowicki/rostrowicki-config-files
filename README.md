@@ -38,7 +38,9 @@ Copy-Item copilot\mcp-config.example.json ~\.copilot\mcp-config.json   # then re
 
 ## Prerequisites
 
-Install with winget (or Chocolatey/Scoop equivalents):
+Scripted: `install\windows\install-tools.ps1` (Windows 11, winget) or `install/linux/install-tools.sh` (Fedora, dnf) install the tools below plus Nerd Fonts (Hack, FiraCode, FiraMono, CascadiaCode). Both are idempotent; skip parts with `-SkipTools`/`-SkipFonts` (`--skip-tools`/`--skip-fonts` on Linux). Note `install.ps1` deploys Windows paths only.
+
+Manual equivalent with winget (or Chocolatey/Scoop equivalents):
 
 ```powershell
 winget install Git.Git Neovim.Neovim wez.wezterm sxyazi.yazi dandavison.delta Wilfred.difftastic jdx.mise JanDeDobbeleer.OhMyPosh Microsoft.PowerShell Microsoft.VisualStudioCode GitHub.cli
