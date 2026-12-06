@@ -46,7 +46,14 @@ function Install-Tree([string]$SourceDir, [string]$TargetDir) {
 
 $home_ = $HOME
 $components = [ordered]@{
-    powershell = { Install-Item "$repo\powershell\Microsoft.PowerShell_profile.ps1" $PROFILE.CurrentUserCurrentHost }
+    powershell = {
+        Install-Item "$repo\powershell\Microsoft.PowerShell_profile.ps1" $PROFILE.CurrentUserCurrentHost
+        $docs = [Environment]::GetFolderPath('MyDocuments')
+        $ps7 = "$docs\PowerShell\Microsoft.PowerShell_profile.ps1"
+        $ps51 = "$docs\WindowsPowerShell\Microsoft.PowerShell_profile.ps1"
+        if ($ps7 -ne $PROFILE.CurrentUserCurrentHost) { Install-Item "$repo\powershell\Microsoft.PowerShell_profile.ps1" $ps7 }
+        Install-Item "$repo\powershell\Microsoft.PowerShell_profile.ps1" $ps51
+    }
     'oh-my-posh' = { Install-Item "$repo\oh-my-posh\unicorn.omp.json" "$home_\.config\oh-my-posh\unicorn.omp.json" }
     wezterm    = { Install-Item "$repo\wezterm\wezterm.lua" "$home_\.config\wezterm\wezterm.lua" }
     nvim       = {

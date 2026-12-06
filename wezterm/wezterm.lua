@@ -2,7 +2,7 @@ local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
 -- Shell & font (fallback list avoids "Unable to load font" when a Nerd Font is missing)
-config.default_prog = { 'powershell.exe' }
+config.default_prog = { 'pwsh.exe' }
 config.font = wezterm.font_with_fallback({
   'Hack Nerd Font',
   'FiraCode Nerd Font',
