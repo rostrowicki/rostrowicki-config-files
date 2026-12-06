@@ -20,15 +20,18 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$packages = @(
-    'Git.Git', 'Neovim.Neovim', 'wez.wezterm', 'sxyazi.yazi', 'dandavison.delta',
-    'Wilfred.difftastic', 'jdx.mise', 'JanDeDobbeleer.OhMyPosh', 'Microsoft.PowerShell',
-    'Microsoft.VisualStudioCode', 'GitHub.cli'
-)
+# winget id -> command; a tool already on PATH (e.g. via scoop/mise) is skipped
+$packages = [ordered]@{
+    'Git.Git' = 'git'; 'Neovim.Neovim' = 'nvim'; 'wez.wezterm' = 'wezterm'; 'sxyazi.yazi' = 'yazi'
+    'dandavison.delta' = 'delta'; 'Wilfred.difftastic' = 'difft'; 'jdx.mise' = 'mise'
+    'JanDeDobbeleer.OhMyPosh' = 'oh-my-posh'; 'Microsoft.PowerShell' = 'pwsh'
+    'Microsoft.VisualStudioCode' = 'code'; 'GitHub.cli' = 'gh'
+}
 
 function Install-Packages {
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw 'winget not found (install App Installer from the Microsoft Store).' }
-    foreach ($id in $packages) {
+    foreach ($id in $packages.Keys) {
+        if (Get-Command $packages[$id] -ErrorAction SilentlyContinue) { Write-Host "  $id already available"; continue }
         winget list --id $id --exact --accept-source-agreements *> $null
         if ($LASTEXITCODE -eq 0) { Write-Host "  $id already installed"; continue }
         if ($PSCmdlet.ShouldProcess($id, 'winget install')) {
@@ -47,6 +50,9 @@ function Install-NerdFonts {
     $reg = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     foreach ($name in $Fonts) {
+        if (Get-ChildItem $dir, "$env:WINDIR\Fonts" -Filter "$name*NerdFont*" -ErrorAction SilentlyContinue) {
+            Write-Host "  $name Nerd Font already installed"; continue
+        }
         if (-not $PSCmdlet.ShouldProcess("$name Nerd Font", 'download and install')) { continue }
         $tmp = Join-Path ([IO.Path]::GetTempPath()) "nf-$name-$([guid]::NewGuid().ToString('N'))"
         New-Item -ItemType Directory -Force -Path $tmp | Out-Null
