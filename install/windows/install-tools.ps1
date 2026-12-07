@@ -25,7 +25,7 @@ $packages = [ordered]@{
     'Git.Git' = 'git'; 'Neovim.Neovim' = 'nvim'; 'wez.wezterm' = 'wezterm'; 'sxyazi.yazi' = 'yazi'
     'dandavison.delta' = 'delta'; 'Wilfred.difftastic' = 'difft'; 'jdx.mise' = 'mise'
     'JanDeDobbeleer.OhMyPosh' = 'oh-my-posh'; 'Microsoft.PowerShell' = 'pwsh'
-    'Microsoft.VisualStudioCode' = 'code'; 'GitHub.cli' = 'gh'
+    'Microsoft.VisualStudioCode' = 'code'; 'GitHub.cli' = 'gh'; 'astral-sh.uv' = 'uv'
 }
 
 function Install-Packages {
@@ -41,6 +41,12 @@ function Install-Packages {
     if (-not (Get-Module -ListAvailable Terminal-Icons) -and $PSCmdlet.ShouldProcess('Terminal-Icons', 'Install-Module')) {
         Install-Module Terminal-Icons -Scope CurrentUser -Force
     }
+    # uv is only on PATH in a new shell right after its first install
+    $uv = Get-Command uv -ErrorAction SilentlyContinue
+    if ($uv -and -not (& uv tool list 2>$null | Select-String '^markitdown') -and $PSCmdlet.ShouldProcess('markitdown', 'uv tool install')) {
+        uv tool install 'markitdown[all]'
+    }
+    elseif (-not $uv) { Write-Host '  uv not on PATH yet: open a new shell and re-run to install markitdown' }
     Write-Host '  open a new shell (PATH changes), then run "mise install" for tools from mise\config.toml'
 }
 

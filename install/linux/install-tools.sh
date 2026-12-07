@@ -53,6 +53,12 @@ install_tools() {
     curl -fsSL https://ohmyposh.dev/install.sh | bash -s -- -d "$HOME/.local/bin"
   fi
 
+  # markitdown via uv
+  sudo dnf install -y uv
+  if ! uv tool list | grep -q '^markitdown'; then
+    uv tool install 'markitdown[all]'
+  fi
+
   # Terminal-Icons for the PowerShell profile
   pwsh -NoProfile -Command "if (-not (Get-Module -ListAvailable Terminal-Icons)) { Install-Module Terminal-Icons -Scope CurrentUser -Force }"
 
