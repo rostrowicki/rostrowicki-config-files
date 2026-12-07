@@ -7,3 +7,6 @@ if (Get-Command mise -ErrorAction SilentlyContinue) {
     (& mise activate pwsh) -join "`n" | Invoke-Expression
 }
 Import-Module -Name Terminal-Icons -ErrorAction SilentlyContinue
+
+Set-Alias pbcopy Set-Clipboard
+Set-Alias pbpaste Get-Clipboard
